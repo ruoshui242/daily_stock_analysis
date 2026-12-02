@@ -482,6 +482,11 @@ jobs:
           # 可选值: tickplus, tencent, akshare_sina, efinance, akshare_em, tickflow, tushare
           # 推荐 TickPlus；未显式配置顺序时，TICKPLUS_API_KEY 自动启用 tickplus 优先。
           REALTIME_SOURCE_PRIORITY: ${{ vars.REALTIME_SOURCE_PRIORITY }}
+          # 日 K 数据源优先级（境外 runner 上 efinance/东财常被限流，EFINANCE_PRIORITY=99 降到末位）
+          EFINANCE_PRIORITY: ${{ vars.EFINANCE_PRIORITY || secrets.EFINANCE_PRIORITY }}
+          AKSHARE_PRIORITY: ${{ vars.AKSHARE_PRIORITY || secrets.AKSHARE_PRIORITY }}
+          YFINANCE_PRIORITY: ${{ vars.YFINANCE_PRIORITY || secrets.YFINANCE_PRIORITY }}
+          TENCENT_PRIORITY: ${{ vars.TENCENT_PRIORITY || secrets.TENCENT_PRIORITY }}
           
         run: |
           # 解析自选股配置：
